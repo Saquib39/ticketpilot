@@ -1,36 +1,132 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🤖 AI Ticket Management System
 
-## Getting Started
+An **AI-assisted ticketing platform** built with **Next.js, Node.js, Express.js, and MongoDB**, designed to help users report technical issues and get automated insights powered by **Gemini AI**.  
+It features **role-based access** for Admins, Moderators, and Users, ensuring secure and efficient task handling.
 
-First, run the development server:
+---
 
+## 🚀 Features
+
+### 🧑‍💻 User
+- Create support tickets with title & description.  
+- Instantly receive **AI-generated summaries, priorities, and helpful notes**.  
+- Track the status of submitted tickets (`Todo → In Progress → Resolved`).
+
+### 🧑‍🏫 Moderator
+- View and manage tickets assigned to their **skill set**.  
+- Use **AI-suggested helpful notes** to resolve issues faster.  
+- Update ticket statuses and communicate progress.
+
+### 🧑‍💼 Admin
+- Access **all tickets** in the system.  
+- Manage users — update roles (`user`, `moderator`, `admin`) and skills.  
+- Monitor AI triage and performance metrics.
+
+---
+
+## 🧠 AI-Powered Workflow
+
+The system uses **Gemini AI** integrated with **Inngest** to automate ticket triage:
+1. User submits a new ticket.
+2. Event triggers the **AI Agent** (`AIticketassistant`).
+3. Gemini analyzes title and description to generate:
+   - ✅ Issue Summary  
+   - 🚦 Priority (Low / Medium / High)  
+   - 💡 Helpful Technical Notes  
+   - 🧩 Related Skills
+
+---
+
+## 🧩 Tech Stack
+
+| Layer | Technology |
+|-------|-------------|
+| Frontend | Next.js 15, Tailwind CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB (Mongoose ORM) |
+| Authentication | JWT (with Secure Cookies) |
+| Event Handling | Inngest |
+| AI Model | Gemini 2.5 Flash |
+
+---
+
+## 🛠️ Installation & Setup
+
+### 1️⃣ Clone the repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/<your-username>/ai-ticketing-system.git
+cd ai-ticketing-system
+```
+---
+
+### 2️⃣ Install Dependencies
+```bash
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
+3️⃣ Configure Environment Variables
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Create a .env file in the root directory and add the following:
+```bash
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+INNGEST_API_KEY=your_inngest_key
+GEMINI_API_KEY=your_gemini_key
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+---
+🧪 Future Enhancements
 
-## Learn More
+🧠 AI-powered ticket similarity & duplicate detection
 
-To learn more about Next.js, take a look at the following resources:
+📊 Advanced analytics dashboard for Admins
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+🔔 Real-time notifications (WebSocket or Pusher)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+🤝 Slack/Discord integration for faster communication
 
-## Deploy on Vercel
+🧩 Improved moderator assignment logic based on expertise
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+🧰 Key Functionalities
+
+- Secure JWT-based authentication stored in HTTP-only cookies
+
+- Automated AI triage workflow using Gemini + Inngest
+
+- Role-based access ensuring controlled visibility of tickets
+
+- Fully modular backend architecture for scalability
+
+- API-first design for easy integration with external tools
+
+---
+
+💻 Example Flow
+
+*1* - User submits a ticket via the frontend.
+
+*2* - Inngest triggers AIticketassistant in the backend.
+
+*3* - Gemini AI analyzes the content and provides:
+
+- Issue summary
+
+- Priority level
+
+- Related skills
+
+- Helpful notes for moderators
+
+*4* -The ticket gets assigned automatically to the right moderator.
+
+*5* -Admins can view system-wide insights and user activities.
+
+---
+
+💬 Contributing
+
+Contributions, issues, and feature requests are welcome!
+Feel free to fork this repository and open a pull request.
